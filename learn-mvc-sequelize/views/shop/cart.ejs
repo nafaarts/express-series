@@ -1,0 +1,46 @@
+<%- include('../includes/head.ejs') %>
+
+<h3>Cart</h3>
+<p>list of your cart.</p>
+<div class="ui divider"></div>
+
+<% if (products.length > 0) { %>
+    <div class="ui divided items">
+        <% products.forEach(product => {  %>
+            <div class="item">
+                <div class="ui small image">
+                    <img src="<%= product.imageUrl %>">
+                </div>
+                <div class="middle aligned content">
+                    <div class="header">
+                        <%= product.name %>
+                    </div>
+                    <div class="description">
+                        <p><strong style="color: orange">$<%= product.price * product.cartItem.quantity %></strong> ($<%= product.price %> x <%= product.cartItem.quantity %>)</p>
+                    </div>
+                    <div class="ui divider"></div>
+                    <div class="extra">
+                        <form action="/cart-delete-product" method="POST">
+                            <input type="hidden" name="productId" value="<%= product.id %>">
+                            <button class="mini ui icon red button">
+                                <i class="trash icon"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+    <div class="ui divider"></div>
+    <div>
+        <p>Total Price : <strong style="color: orange">$<%= totalPrice %></strong></p>
+    </div>
+    <div class="ui divider"></div>
+    <form method="POST" action="/create-order">
+        <button class="ui button primary" type="submit">Create Order!</button>
+    </form>
+<% } else { %>
+    <p>No Products in Cart!</p>
+<% } %>
+
+<%- include('../includes/end.ejs') %>

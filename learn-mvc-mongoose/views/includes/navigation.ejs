@@ -1,0 +1,54 @@
+<div class="ui container">
+    <div class="ui secondary menu">
+        <a class="item <%= path === '/' ? 'active' : '' %>" href="/">
+            Home
+        </a>
+        <a class="item <%= path === '/products' ? 'active' : '' %>" href="/products">
+            Products
+        </a>
+        <div class="right menu">
+            <% if (isAuthenticated) { %>
+                <a class="item" <%= path === '/cart' ? 'active' : '' %> href="/cart">
+                    Cart
+                </a>
+
+                <a class="item" <%= path === '/orders' ? 'active' : '' %> href="/orders">
+                    Orders
+                </a>
+
+                <div class="ui dropdown item" tabindex="0">
+                    My Store
+                    <i class="dropdown icon"></i>
+                    <div class="menu transition hidden" tabindex="-1">
+                        <a class="item <%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">
+                            My Products
+                        </a>
+                        <a class="item <%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">
+                            Add Product
+                        </a>
+                    </div>
+                </div>
+
+                <span class="item"><%= username %></span>
+
+                <a class="item" href="#" onclick="document.getElementById('logout-form').submit();">
+                    <i class="sign-out icon"></i> Logout
+                </a>
+            <% } else { %>
+                <a class="item <%= path === '/login' ? 'active' : '' %>" href="/login">
+                    <i class="sign in icon"></i> Login
+                </a>
+            <% } %>
+
+        </div>
+    </div>
+</div>
+
+<form id="logout-form" method="POST" action="/logout">
+    <input type="hidden" name="CSRFToken" value="<%= csrfToken %>">
+</form>
+
+<script>
+    $('.ui.dropdown')
+        .dropdown()
+</script>

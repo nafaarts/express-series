@@ -1,0 +1,33 @@
+<%- include('../includes/head.ejs') %>
+
+<h3>NafaShop</h3>
+<p>list of our products.</p>
+<div class="ui divider"></div>
+
+<div>
+    <% if (products.length > 0) { %>
+        <div class="ui grid">
+            <% for(let product of products) { %>
+                <div class="four wide column">
+                    <div class="ui card">
+                        <div style="padding:10px">
+                            <div class="product-image" style="background-image: url(<%- product.imageUrl %>);">
+                            </div>
+                        </div>
+                        <div class="content">
+                            <a href="/products/<%= product._id %>" class="header"><%= product.name %></a>
+                            <div class="meta">
+                                <span class="date">$<%= product.price %></span>
+                            </div>
+                            <div class="description product-description">
+                                <%= product.description %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    <% } else { %> <small>No products found.</small> <% } %>
+</div>
+
+<%- include('../includes/end.ejs') %>

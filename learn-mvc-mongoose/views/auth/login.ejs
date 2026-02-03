@@ -1,0 +1,24 @@
+<%- include('../includes/head.ejs') %>
+
+<h3>Login</h3>
+<p>login with your account.</p>
+
+<div class="ui divider"></div>
+
+<form class="ui form" action="/login" method="POST" >
+    <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Email" required>
+    </div>
+    <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="********" required>
+    </div>
+
+    <div class="ui divider"></div>
+
+    <button type="submit" class="ui button">Login</button>
+    <a class="ui basic button" href="/register">I dont have an account! Register.</a>
+</form>
+
+<%- include('../includes/end.ejs') %>

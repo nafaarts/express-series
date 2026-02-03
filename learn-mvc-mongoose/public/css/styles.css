@@ -1,0 +1,14 @@
+.product-image {
+    background-size: cover;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.product-description {
+    color: gray;
+    line-height: 1.5em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}

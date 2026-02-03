@@ -1,0 +1,24 @@
+<div class="ui container">
+    <div class="ui secondary menu">
+        <a class="item <%= path === '/' ? 'active' : '' %>" href="/">
+            Home
+        </a>
+        <a class="item <%= path === '/products' ? 'active' : '' %>" href="/products">
+            Products
+        </a>
+        <a class="item" <%= path === '/cart' ? 'active' : '' %> href="/cart">
+            Cart
+        </a>
+        <a class="item" <%= path === '/orders' ? 'active' : '' %> href="/orders">
+            Orders
+        </a>
+        <div class="right menu">
+            <a class="item <%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">
+                Admin Products
+            </a>
+            <a class="item <%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">
+                <i class="plus icon"></i> Add Product
+            </a>
+        </div>
+    </div>
+</div>

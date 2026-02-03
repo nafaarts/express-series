@@ -1,0 +1,13 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "qty": 1
+    },
+    {
+      "id": 2,
+      "qty": 1
+    }
+  ],
+  "totalPrice": 2998
+}

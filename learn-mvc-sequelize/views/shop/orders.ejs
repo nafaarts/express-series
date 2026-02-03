@@ -1,0 +1,38 @@
+<%- include('../includes/head.ejs') %>
+
+<h3>Orders</h3>
+<p>list of your orders.</p>
+<div class="ui divider"></div>
+
+<% if (orders.length > 0) { %>
+    <div class="ui grid">
+        <% orders.forEach(order => {  %>
+            <div class="four wide column">
+                <div class="ui card" style="box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.1) inset;">
+                    <div class="content">
+                        <div class="header">#<%= order.id %></div>
+                        <div class="ui divider"></div>
+                        <div class="meta">
+                           <ol class="ui list">
+                               <% order.products.forEach(product => {  %>
+                                   <li><%= product.name %> - <strong style="color: orange">$<%= product.price %></strong>  (*<%= product.orderItem.quantity %>)</li>
+                               <% }) %>
+                           </ol>
+                        </div>
+                        <div class="ui divider"></div>
+                        <strong>
+                            Total :
+                            <span style="color: orange">$<%= order.products.reduce((total, product) => total += (product.price * product.orderItem.quantity), 0) %></span>
+                        </strong>
+                        <div class="ui divider"></div>
+                        <small style="color: gray; font-size: 10px"><%= order.createdAt %></small>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } else { %>
+    <p>You have no order yet!</p>
+<% } %>
+
+<%- include('../includes/end.ejs') %>

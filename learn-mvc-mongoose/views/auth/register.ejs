@@ -1,0 +1,32 @@
+<%- include('../includes/head.ejs') %>
+
+<h3>Register</h3>
+<p>Create an account.</p>
+
+<div class="ui divider"></div>
+
+<form class="ui form" action="/register" method="POST" >
+    <div class="field">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="name" required />
+    </div>
+    <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Email" required />
+    </div>
+    <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="********" required />
+    </div>
+    <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" name="passwordConfirmation" placeholder="********" required />
+    </div>
+
+    <div class="ui divider"></div>
+
+    <button type="submit" class="ui button">Register</button>
+    <a class="ui basic button" href="/login">I have an account! Login.</a>
+</form>
+
+<%- include('../includes/end.ejs') %>

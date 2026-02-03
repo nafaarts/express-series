@@ -1,0 +1,33 @@
+<%- include('../includes/head.ejs') %>
+
+<h3><%= editMode ? 'Update' : 'Add' %> Product</h3>
+<p>submit your product name here.</p>
+
+<div class="ui divider"></div>
+
+<form method="POST" action="/admin/<%= editMode ? 'edit-product' : 'add-product' %>" class="ui form">
+    <div class="field">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Product Name" required value="<%= editMode ? product.name : '' %>">
+    </div>
+    <div class="field">
+        <label>Image URL</label>
+        <input type="text" name="imageUrl" placeholder="Image URL" required value="<%= editMode ? product.imageUrl : '' %>">
+    </div>
+    <div class="field">
+        <label>Price</label>
+        <input type="number" name="price" placeholder="Price" required value="<%= editMode ? product.price : '' %>" step="0.01" min="0">
+    </div>
+    <div class="field">
+        <label>Description</label>
+        <textarea name="description" placeholder="Description" required><%= editMode ? product.description : '' %></textarea>
+    </div>
+
+    <% if (editMode) { %>
+        <input type="hidden" name="id" value="<%= product.id %>">
+    <% } %>
+
+    <button type="submit" class="ui button"><%= editMode ? 'Update' : 'Submit' %></button>
+</form>
+
+<%- include('../includes/end.ejs') %>
